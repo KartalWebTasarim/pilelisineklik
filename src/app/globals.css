@@ -1,0 +1,91 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --green: #83bd81;
+  --dark: #404e5e;
+  --green-light: #a8d4a6;
+  --green-dark: #5fa05d;
+  --cream: #f8faf8;
+}
+
+* {
+  box-sizing: border-box;
+  padding: 0;
+  margin: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  background: #ffffff;
+  color: #404e5e;
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  line-height: 1.7;
+  overflow-x: hidden;
+}
+
+::selection {
+  background: #83bd81;
+  color: #fff;
+}
+
+@layer components {
+  .btn-primary {
+    @apply inline-flex items-center gap-2 bg-brand-green text-white font-semibold px-7 py-3.5 rounded-full transition-all duration-300 hover:bg-brand-greenDark hover:shadow-green hover:-translate-y-0.5 active:translate-y-0;
+  }
+  .btn-outline {
+    @apply inline-flex items-center gap-2 border-2 border-brand-green text-brand-dark font-semibold px-7 py-3.5 rounded-full transition-all duration-300 hover:bg-brand-green hover:text-white hover:-translate-y-0.5;
+  }
+  .section-title {
+    @apply text-3xl md:text-4xl font-bold text-brand-dark leading-tight;
+  }
+  .section-subtitle {
+    @apply text-lg text-brand-darkLight leading-relaxed mt-4;
+  }
+  .card {
+    @apply bg-white rounded-2xl shadow-card hover:shadow-card-hover transition-all duration-300 p-6;
+  }
+  .tag {
+    @apply inline-block bg-brand-green/15 text-brand-greenDark text-sm font-semibold px-4 py-1.5 rounded-full;
+  }
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+  .bg-grid {
+    background-image: radial-gradient(circle, #83bd8115 1px, transparent 1px);
+    background-size: 28px 28px;
+  }
+}
+
+.animate-on-scroll {
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity 0.6s ease, transform 0.6s ease;
+}
+.animate-on-scroll.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.faq-content {
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.35s ease, padding 0.35s ease;
+}
+.faq-content.open {
+  max-height: 600px;
+}
+
+.product-card:hover .product-overlay {
+  opacity: 1;
+}
